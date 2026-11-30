@@ -5,6 +5,10 @@ import Layout from "@/components/Layout";
 import { fadeUp } from "@/lib/animations";
 import heroImage from "@/assets/hero-spa.jpg";
 import { celebrationPackages, comboPackages, SpaPackage } from "@/data/services";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { FestivePackagesSection } from "@/components/festive/FestivePackages";
+import { isFestiveActive } from "@/lib/festive";
 
 const bookingId = (pkg: SpaPackage, prefix: string) =>
   `${prefix}--${pkg.name}`.toLowerCase().replace(/\s+/g, "-");
@@ -42,6 +46,16 @@ const PackageCard = ({ pkg, index, prefix }: { pkg: SpaPackage; index: number; p
 );
 
 const Packages = () => {
+  const { hash } = useLocation();
+  const festive = isFestiveActive();
+
+  // Scroll to a section when arriving via a link like /packages#festive
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.getElementById(hash.slice(1));
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 100);
+  }, [hash]);
+
   return (
     <Layout>
       {/* Hero */}
@@ -52,7 +66,7 @@ const Packages = () => {
         </div>
         <div className="relative container mx-auto px-6 lg:px-12 text-center">
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-xs tracking-[0.3em] uppercase text-warm-stone mb-4">
-            Celebrate With Us
+            {festive ? "Celebrate the Season With Us" : "Celebrate With Us"}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -64,6 +78,9 @@ const Packages = () => {
           </motion.h1>
         </div>
       </section>
+
+      {/* Festive Packages (seasonal) */}
+      {festive && <FestivePackagesSection />}
 
       {/* Celebration Packages */}
       <section className="py-24 lg:py-32">

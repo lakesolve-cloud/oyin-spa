@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import oyinLogo from "@/assets/oyin-logo.png";
+import Logo from "@/components/festive/Logo";
+import { FairyLights } from "@/components/festive/Decorations";
+import { isFestiveActive } from "@/lib/festive";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -24,7 +26,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <img src={oyinLogo} alt="Oyin Massage & Spa" className="h-16 w-auto rounded" />
+            <Logo className="h-14" plainClassName="h-16 w-auto rounded" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -64,6 +66,8 @@ const Navbar = () => {
           </button>
         </div>
       </nav>
+
+      {isFestiveActive() && <FairyLights />}
 
       {/* Mobile Menu */}
       <AnimatePresence>

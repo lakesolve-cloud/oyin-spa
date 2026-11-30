@@ -119,6 +119,54 @@
   }
 }
 
+/* ============================================================
+   Festive season (see src/lib/festive.ts)
+   ============================================================ */
+:root {
+  --festive-red: 357 66% 41%;
+  --festive-red-deep: 357 62% 30%;
+  --festive-green: 150 40% 24%;
+  --festive-gold: 42 78% 60%;
+}
+
+.festive-bulb {
+  display: block;
+  width: 6px;
+  height: 9px;
+  margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  animation: festive-twinkle 2.4s ease-in-out infinite;
+}
+.bulb-festive-red { background: hsl(var(--festive-red)); box-shadow: 0 0 6px hsl(357 90% 60% / 0.8); }
+.bulb-festive-gold { background: hsl(var(--festive-gold)); box-shadow: 0 0 6px hsl(42 100% 65% / 0.9); }
+.bulb-festive-green { background: hsl(140 45% 42%); box-shadow: 0 0 6px hsl(140 70% 50% / 0.7); }
+
+@keyframes festive-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.festive-flake {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 3px hsl(185 30% 30% / 0.35);
+  animation-name: festive-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes festive-fall {
+  0% { transform: translate3d(0, -10px, 0); }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-snow { display: none; }
+  .festive-bulb { animation: none; }
+}
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;

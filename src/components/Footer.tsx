@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import oyinLogo from "@/assets/oyin-logo.png";
+import Logo from "@/components/festive/Logo";
 
 const Footer = () => {
   return (
@@ -9,7 +9,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <img src={oyinLogo} alt="Oyin Massage & Spa" className="h-18 w-auto rounded mb-4" />
+            <div className="mb-4">
+              <Logo className="h-16" plainClassName="h-18 w-auto rounded" />
+            </div>
             <p className="text-sm leading-relaxed opacity-80">
               Luxury wellness, delivered with professionalism and care. Lagos' premier appointment-only massage and spa experience.
             </p>

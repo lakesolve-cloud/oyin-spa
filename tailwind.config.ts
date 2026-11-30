@@ -69,6 +69,12 @@ export default {
           gold: "hsl(var(--warm-gold))",
           stone: "hsl(var(--warm-stone))",
         },
+        festive: {
+          red: "hsl(var(--festive-red))",
+          "red-deep": "hsl(var(--festive-red-deep))",
+          green: "hsl(var(--festive-green))",
+          gold: "hsl(var(--festive-gold))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

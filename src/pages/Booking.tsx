@@ -27,7 +27,15 @@ import {
   mobileMassageAddOns,
   celebrationPackages,
   comboPackages,
+  festivePackages,
 } from "@/data/services";
+import {
+  FESTIVE_DATE_LABEL,
+  festiveBookingDates,
+  isFestiveActive,
+} from "@/lib/festive";
+
+const FESTIVE_CATEGORY = "Festive Packages";
 
 import therapistAmara from "@/assets/therapist-amara.jpg";
 import therapistChidera from "@/assets/therapist-chidera.jpg";
@@ -123,6 +131,29 @@ function buildBookableList(
   // ----------------------------------------------------------
 
   if (includePackages) {
+    // Festive Packages (seasonal)
+    if (isFestiveActive()) {
+      festivePackages.forEach((pkg) => {
+        list.push({
+          id: `festive--${pkg.name}`
+            .toLowerCase()
+            .replace(/\s+/g, "-"),
+
+          category: FESTIVE_CATEGORY,
+
+          name: pkg.name,
+
+          price: pkg.price,
+
+          description: `Oyin Festive Indulgence — available ${FESTIVE_DATE_LABEL}.`,
+
+          includes: pkg.includes,
+
+          isPackage: true,
+        });
+      });
+    }
+
     // Celebration Packages
     celebrationPackages.forEach((group) => {
       group.packages.forEach((pkg) => {
@@ -252,6 +283,7 @@ const timeSlots = Array.from(
 const THERAPIST_CATEGORIES = new Set([
   "Massage",
   "Body Waxing",
+  FESTIVE_CATEGORY,
   "Celebration Packages",
   "Spa Combo Packages",
 ]);
@@ -456,6 +488,7 @@ const Booking = () => {
     ];
 
     const priority = [
+      FESTIVE_CATEGORY,
       "Massage",
       "Celebration Packages",
       "Spa Combo Packages",
@@ -509,6 +542,8 @@ const Booking = () => {
     selectedCategory === "Massage";
 
   const isPackageCategory =
+    selectedCategory ===
+      FESTIVE_CATEGORY ||
     selectedCategory ===
       "Celebration Packages" ||
     selectedCategory ===
@@ -737,18 +772,37 @@ const Booking = () => {
   // DATES
   // ==========================================================
 
-  const dates = Array.from(
-    { length: 14 },
-    (_, i) => {
-      const date = new Date();
+  // Festive packages can only be booked within the promo window.
+  const isFestiveSelected =
+    selectedCategory === FESTIVE_CATEGORY;
 
-      date.setDate(
-        date.getDate() + i
+  const dates = isFestiveSelected
+    ? festiveBookingDates(14)
+    : Array.from(
+        { length: 14 },
+        (_, i) => {
+          const date = new Date();
+
+          date.setDate(
+            date.getDate() + i
+          );
+
+          return date;
+        }
       );
 
-      return date;
+  // Clear a previously picked date that is not valid for the current choice.
+  useEffect(() => {
+    if (!selectedDate) return;
+    const valid = dates.some(
+      (d) => d.toISOString().split("T")[0] === selectedDate
+    );
+    if (!valid) {
+      setSelectedDate("");
+      setSelectedTime("");
     }
-  );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFestiveSelected, selectedDate]);
 
   // ==========================================================
   // TOTAL

@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
+import { Snowfall } from "./festive/Decorations";
+import { isFestiveActive } from "@/lib/festive";
 
 interface LayoutProps {
   children: ReactNode;
@@ -16,6 +18,7 @@ const Layout = ({ children }: LayoutProps) => {
       </main>
       <Footer />
       <WhatsAppButton />
+      {isFestiveActive() && <Snowfall />}
     </div>
   );
 };

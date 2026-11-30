@@ -6,6 +6,8 @@ import { fadeUp } from "@/lib/animations";
 import heroImage from "@/assets/hero-spa.jpg";
 import mobileImage from "@/assets/mobile-spa.jpg";
 import productsImage from "@/assets/spa-products.jpg";
+import { FestivePromo } from "@/components/festive/FestivePackages";
+import { isFestiveActive } from "@/lib/festive";
 
 const Index = () => {
   return (
@@ -71,6 +73,9 @@ const Index = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* Festive promo (seasonal) */}
+      {isFestiveActive() && <FestivePromo />}
 
       {/* Limited Slots Banner */}
       <section className="bg-primary text-primary-foreground py-4">

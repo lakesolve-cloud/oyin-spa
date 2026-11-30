@@ -494,6 +494,66 @@ export interface PackageGroup {
   packages: SpaPackage[];
 }
 
+// Oyin Festive Indulgence — seasonal (see src/lib/festive.ts for dates)
+export const festivePackages: SpaPackage[] = [
+  {
+    name: "Festive Unwind",
+    price: "₦50,000",
+    includes: [
+      "60 mins Deep Relaxation Massage",
+      "Pedicure and Manicure",
+      "Complimentary Hot Stone Therapy",
+      "Complimentary Aromatherapy",
+    ],
+  },
+  {
+    name: "Couples Festive Unwind",
+    price: "₦100,000",
+    includes: [
+      "60 mins Couples Relaxation Massage",
+      "Pedicure for two",
+      "Complimentary Hot Stone Therapy",
+      "Complimentary Aromatherapy",
+    ],
+  },
+  {
+    name: "The Complete Indulgence",
+    price: "₦100,000",
+    includes: [
+      "60 mins Deep Relaxation Massage",
+      "Deep Cleaning Facial Treatment",
+      "Pedicure and Manicure",
+      "Complimentary Hot Stone Therapy",
+      "Complimentary Aromatherapy",
+    ],
+  },
+  {
+    name: "The Festive Glow Up",
+    price: "₦150,000",
+    includes: [
+      "Deep Cleaning Facial or Microneedling Treatment",
+      "Teeth Whitening",
+      "Pedicure and Manicure",
+      "60 mins Relaxing Massage",
+      "Complimentary Hot Stone Therapy",
+      "Complimentary Underarm Waxing",
+    ],
+  },
+  {
+    name: "The Premium Lovers' Escape",
+    price: "₦200,000",
+    includes: [
+      "60 mins Couples Relaxing Massage",
+      "Deep Cleaning Facial Treatment for two",
+      "Pedicure and Manicure for two",
+      "Romantic setup",
+      "Complimentary Aromatherapy",
+      "Complimentary Hot Stone Therapy",
+      "Complimentary drinks and snacks",
+    ],
+  },
+];
+
 export const celebrationPackages: PackageGroup[] = [
   {
     group: "Birthday",
