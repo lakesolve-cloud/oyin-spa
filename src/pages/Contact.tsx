@@ -18,8 +18,8 @@ const contactDetails = [
   {
     icon: Mail,
     title: "Email Us",
-    lines: ["hello@oyinspa.com"],
-    href: "mailto:hello@oyinspa.com",
+    lines: ["oyinmassageandspa@gmail.com"],
+    href: "mailto:oyinmassageandspa@gmail.com",
   },
   {
     icon: Clock,

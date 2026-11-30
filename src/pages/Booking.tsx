@@ -35,6 +35,8 @@ import {
   isFestiveActive,
 } from "@/lib/festive";
 
+import { trackBookingConversion } from "@/lib/analytics";
+
 const FESTIVE_CATEGORY = "Festive Packages";
 
 import therapistAmara from "@/assets/therapist-amara.jpg";
@@ -1955,6 +1957,10 @@ const Booking = () => {
                       `Time: ${selectedTime}` +
                       `${therapistLine}\n\n` +
                       `I'm ready to pay the ${depositFmt} deposit.`;
+
+                    trackBookingConversion(
+                      bookingTotal
+                    );
 
                     window.open(
                       "https://wa.me/2348024642892?text=" +

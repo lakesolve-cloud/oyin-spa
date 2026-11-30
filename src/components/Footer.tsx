@@ -48,7 +48,7 @@ const Footer = () => {
             <div className="flex flex-col gap-3">
               <span className="text-sm opacity-70">Lagos, Nigeria</span>
               <span className="text-sm opacity-70">By Appointment Only</span>
-              <a href="mailto:hello@oyinspa.com" className="text-sm opacity-70 hover:opacity-100 transition-opacity">hello@oyinspa.com</a>
+              <a href="mailto:oyinmassageandspa@gmail.com" className="text-sm opacity-70 hover:opacity-100 transition-opacity">oyinmassageandspa@gmail.com</a>
               <a href="https://wa.me/2347033948417" className="text-sm opacity-70 hover:opacity-100 transition-opacity">WhatsApp Us</a>
             </div>
           </div>
