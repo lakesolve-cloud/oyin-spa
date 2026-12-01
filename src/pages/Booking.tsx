@@ -785,6 +785,10 @@ const Booking = () => {
         (_, i) => {
           const date = new Date();
 
+          // Midday, so toISOString() keeps the same calendar day
+          // (avoids the date shifting between 00:00 and 01:00 in Lagos).
+          date.setHours(12, 0, 0, 0);
+
           date.setDate(
             date.getDate() + i
           );

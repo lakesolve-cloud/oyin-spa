@@ -27,9 +27,12 @@ export const isFestiveActive = (now: Date = new Date()) =>
 
 /** Bookable dates for a festive package: today onward, within the promo window. */
 export const festiveBookingDates = (count = 14, now: Date = new Date()) => {
+  // Dates are anchored at midday so that converting them to a YYYY-MM-DD key
+  // with toISOString() (UTC) gives the same calendar day in any time zone.
   const start = new Date(now);
+  start.setHours(12, 0, 0, 0);
   const [sy, sm, sd] = FESTIVE_START.split("-").map(Number);
-  const promoStart = new Date(sy, sm - 1, sd);
+  const promoStart = new Date(sy, sm - 1, sd, 12);
   if (start < promoStart) start.setTime(promoStart.getTime());
 
   const dates: Date[] = [];
