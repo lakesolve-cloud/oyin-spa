@@ -1967,7 +1967,7 @@ const Booking = () => {
                     );
 
                     window.open(
-                      "https://wa.me/2348024642892?text=" +
+                      "https://wa.me/2347033948417?text=" +
                         encodeURIComponent(
                           msg
                         ),
