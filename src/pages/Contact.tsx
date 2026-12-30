@@ -12,8 +12,8 @@ const contactDetails = [
   {
     icon: Phone,
     title: "Call Us",
-    lines: ["+234 703 394 8417"],
-    href: "tel:+2347033948417",
+    lines: ["+234 802 464 2892"],
+    href: "tel:+2348024642892",
   },
   {
     icon: Mail,
@@ -132,7 +132,7 @@ const Contact = () => {
               </motion.p>
               <motion.div custom={3} variants={fadeUp}>
                 <a
-                  href="https://wa.me/2347033948417"
+                  href="https://wa.me/2348024642892"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 px-10 py-4 text-xs tracking-[0.2em] uppercase bg-[#25D366] text-white hover:bg-[#1da851] transition-colors duration-300"
